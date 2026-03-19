@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ustalar.uz — Barcha xizmatlar bitta joyda</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #F7F5F0;
+  --surface:  #FFFFFF;
+  --dark:     #1A1A2E;
+  --darker:   #0D0D1A;
+  --accent:   #FF5C35;
+  --accent2:  #FFB800;
+  --blue:     #2563EB;
+  --green:    #16A34A;
+  --text:     #1A1A2E;
+  --muted:    #6B7280;
+  --border:   rgba(26,26,46,0.08);
+  --card:     #FFFFFF;
+  --font:     'Onest', sans-serif;
+  --display:  'Playfair Display', serif;
+  --r:        16px;
+  --r-lg:     24px;
+  --shadow:   0 4px 24px rgba(26,26,46,0.08);
+  --shadow-lg:0 20px 60px rgba(26,26,46,0.12);
+}
+
+/* ── DARK MODE ── */
+body.dark {
+  --bg:       #0F0F1A;
+  --surface:  #1A1A2E;
+  --dark:     #E8E6F0;
+  --darker:   #F0EEF8;
+  --text:     #E8E6F0;
+  --muted:    #8B8FAA;
+  --border:   rgba(255,255,255,0.07);
+  --card:     #1A1A2E;
+  --shadow:   0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg:0 20px 60px rgba(0,0,0,0.5);
+}
+body.dark header {
+  background: rgba(15,15,26,0.92);
+  border-bottom-color: rgba(255,255,255,0.06);
+}
+body.dark .hero {
+  background: #07070F;
+}
+body.dark .how {
+  background: #0A0A16;
+}
+body.dark footer {
+  background: #07070F;
+}
+body.dark .cat-card {
+  background: var(--surface);
+  border-color: rgba(255,255,255,0.07);
+}
+body.dark .worker-card {
+  background: var(--surface);
+  border-color: rgba(255,255,255,0.07);
+}
+body.dark .worker-avatar {
+  filter: brightness(0.7);
+}
+body.dark .filter-btn {
+  background: var(--surface);
+  border-color: rgba(255,255,255,0.07);
+  color: var(--muted);
+}
+body.dark .filter-select {
+  background: var(--surface);
+  border-color: rgba(255,255,255,0.07);
+  color: var(--text);
+}
+body.dark .header-search {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.07);
+}
+body.dark .header-search input {
+  color: var(--text);
+}
+body.dark .test-card {
+  background: var(--surface);
+  border-color: rgba(255,255,255,0.07);
+}
+body.dark .modal-worker-top {
+  background: rgba(255,255,255,0.04);
+}
+body.dark .contact-item {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.07);
+}
+body.dark .modal-tag {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.07);
+  color: var(--text);
+}
+body.dark .modal-close {
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+body.dark .auth-modal {
+  background: #1A1A2E;
+}
+body.dark .auth-input {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  color: var(--text);
+}
+body.dark .auth-input::placeholder { color: rgba(255,255,255,0.25); }
+body.dark .auth-tab { color: var(--muted); }
+body.dark .auth-tab.active { color: var(--text); }
+body.dark .auth-tabs { border-bottom-color: rgba(255,255,255,0.07); }
+body.dark .auth-divider span { background: #1A1A2E; color: var(--muted); }
+body.dark .auth-divider::before { background: rgba(255,255,255,0.07); }
+body.dark .role-btn {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.1);
+  color: var(--text);
+}
+body.dark ::-webkit-scrollbar-track { background: #0F0F1A; }
+body.dark .section-title { color: var(--text); }
+
+/* Dark mode transition */
+body, body * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+}
+/* But NOT for transforms/animations */
+.fcard, .cat-card, .worker-card, .how-step .step-num {
+  transition: all 0.25s cubic-bezier(0.16,1,0.3,1), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── DARK MODE TOGGLE ── */
+.dark-toggle {
+  width: 42px; height: 24px;
+  background: var(--border);
+  border-radius: 50px;
+  position: relative;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  transition: background 0.3s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+body.dark .dark-toggle {
+  background: rgba(255,92,53,0.25);
+  border-color: rgba(255,92,53,0.3);
+}
+.dark-toggle-thumb {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  line-height: 1;
+}
+body.dark .dark-toggle-thumb {
+  transform: translateX(18px);
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body { font-family:var(--font); background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; }
+ul { list-style:none; }
+button { font-family:var(--font); cursor:pointer; border:none; }
+input, select, textarea { font-family:var(--font); }
+
+/* ── AUTH MODAL ── */
+#auth-overlay {
+  position: fixed; inset: 0; z-index: 2500;
+  background: rgba(13,13,26,0.75);
+  backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+#auth-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+.auth-modal {
+  background: var(--surface);
+  border-radius: 28px;
+  width: 100%; max-width: 440px;
+  padding: 36px;
+  animation: slideUp 0.3s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+.auth-close {
+  position: absolute; top: 18px; right: 18px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg); border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--muted); cursor: pointer;
+  transition: 0.2s;
+}
+.auth-close:hover { background: var(--border); color: var(--text); }
+.auth-logo {
+  width: 52px; height: 52px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), #FF8A65);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 20px;
+}
+.auth-tabs {
+  display: flex; gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 28px;
+}
+.auth-tab {
+  flex: 1; padding: 12px;
+  text-align: center;
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--muted); background: none; border: none;
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -2px;
+  transition: 0.2s;
+}
+.auth-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.auth-form { display: none; }
+.auth-form.active { display: block; }
+.auth-heading {
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--text); margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+.auth-sub {
+  font-size: 0.85rem; color: var(--muted);
+  margin-bottom: 24px; line-height: 1.5;
+}
+.auth-field { margin-bottom: 16px; }
+.auth-label {
+  display: block; font-size: 0.78rem; font-weight: 700;
+  color: var(--muted); text-transform: uppercase;
+  letter-spacing: 0.8px; margin-bottom: 8px;
+}
+.auth-input {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.95rem; color: var(--text);
+  background: var(--bg);
+  outline: none; transition: 0.2s;
+}
+.auth-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255,92,53,0.1);
+}
+.auth-input.err { border-color: #ef4444; }
+.auth-err {
+  font-size: 0.75rem; color: #ef4444;
+  margin-top: 5px; display: none;
+}
+.auth-err.show { display: block; }
+.role-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.role-btn {
+  padding: 14px 12px; border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg); cursor: pointer;
+  text-align: center; transition: 0.2s;
+  font-family: var(--font);
+}
+.role-btn:hover { border-color: var(--accent); }
+.role-btn.selected { border-color: var(--accent); background: rgba(255,92,53,0.06); }
+.role-btn-icon { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+.role-btn-label { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+.role-btn-desc { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.auth-submit {
+  width: 100%; padding: 14px;
+  background: var(--accent); color: white;
+  font-size: 0.95rem; font-weight: 800;
+  border: none; border-radius: 12px;
+  cursor: pointer; margin-top: 20px;
+  transition: 0.2s; font-family: var(--font);
+}
+.auth-submit:hover { background: #e84d2a; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255,92,53,0.3); }
+.auth-divider {
+  text-align: center; margin: 20px 0;
+  position: relative;
+}
+.auth-divider::before {
+  content: '';
+  position: absolute; top: 50%; left: 0; right: 0;
+  height: 1px; background: var(--border);
+}
+.auth-divider span {
+  position: relative; background: var(--surface);
+  padding: 0 14px; font-size: 0.78rem; color: var(--muted);
+}
+.auth-switch {
+  text-align: center; margin-top: 16px;
+  font-size: 0.85rem; color: var(--muted);
+}
+.auth-switch a {
+  color: var(--accent); font-weight: 700; cursor: pointer;
+}
+.auth-success {
+  text-align: center; padding: 20px 0;
+  display: none;
+}
+.auth-success.show { display: block; }
+.auth-success-icon {
+  font-size: 3rem; margin-bottom: 16px;
+  display: block;
+}
+.auth-success h3 {
+  font-size: 1.3rem; font-weight: 900;
+  color: var(--text); margin-bottom: 8px;
+}
+.auth-success p {
+  font-size: 0.88rem; color: var(--muted);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#F7F5F0; }
+::-webkit-scrollbar-thumb { background:var(--accent); border-radius:3px; }
+
+/* ── HEADER ── */
+header {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(247,245,240,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow 0.3s;
+}
+header.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.08); }
+.header-inner {
+  max-width:1280px; margin:0 auto;
+  padding:0 24px;
+  height:68px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.logo {
+  display:flex; align-items:center; gap:10px;
+  font-weight:900; font-size:1.4rem; letter-spacing:-0.5px;
+  color:var(--dark);
+}
+.logo-icon {
+  width:36px; height:36px; border-radius:10px;
+  background:linear-gradient(135deg, var(--accent), #FF8A65);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem;
+}
+.logo span { color:var(--accent); }
+
+/* search bar */
+.header-search {
+  flex:1; max-width:480px;
+  display:flex; align-items:center;
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:50px;
+  padding:0 8px 0 18px;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.header-search:focus-within {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(255,92,53,0.1);
+}
+.header-search input {
+  flex:1; border:none; outline:none;
+  background:transparent;
+  font-size:0.9rem; color:var(--text);
+  padding:10px 0;
+}
+.header-search input::placeholder { color:var(--muted); }
+.search-btn {
+  width:36px; height:36px; border-radius:50%;
+  background:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.85rem; color:white;
+  transition:transform 0.2s;
+}
+.search-btn:hover { transform:scale(1.08); }
+
+.header-right { display:flex; align-items:center; gap:12px; }
+.btn-outline-sm {
+  padding:8px 18px; border-radius:50px;
+  border:1.5px solid var(--border);
+  font-size:0.85rem; font-weight:600;
+  color:var(--text); background:transparent;
+  transition:0.2s;
+}
+.btn-outline-sm:hover { border-color:var(--accent); color:var(--accent); }
+.btn-primary {
+  padding:9px 22px; border-radius:50px;
+  background:var(--accent); color:white;
+  font-size:0.85rem; font-weight:700;
+  transition:0.2s;
+}
+.btn-primary:hover { background:#e84d2a; transform:translateY(-1px); box-shadow:0 8px 20px rgba(255,92,53,0.3); }
+
+/* ── HERO ── */
+.hero {
+  padding-top:68px;
+  background:var(--dark);
+  position:relative; overflow:hidden;
+  min-height:580px;
+  display:flex; align-items:center;
+}
+.hero-bg-shapes {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden;
+}
+.hero-bg-shapes::before {
+  content:'';
+  position:absolute; top:-200px; right:-200px;
+  width:700px; height:700px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,92,53,0.12) 0%, transparent 70%);
+}
+.hero-bg-shapes::after {
+  content:'';
+  position:absolute; bottom:-300px; left:-100px;
+  width:600px; height:600px; border-radius:50%;
+  background:radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+}
+/* floating dots */
+.hero-dots {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:32px 32px;
+}
+.hero-inner {
+  max-width:1280px; margin:0 auto;
+  padding:80px 24px 100px;
+  position:relative; z-index:1;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,92,53,0.15); border:1px solid rgba(255,92,53,0.3);
+  border-radius:50px; padding:6px 14px;
+  font-size:0.75rem; font-weight:600; color:#FF8A65;
+  letter-spacing:0.5px; text-transform:uppercase;
+  margin-bottom:20px;
+}
+.hero-badge span { width:6px; height:6px; border-radius:50%; background:var(--accent); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.hero-title {
+  font-size:clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight:900; line-height:1.1;
+  color:#FFFFFF; letter-spacing:-1px;
+  margin-bottom:20px;
+}
+.hero-title .highlight {
+  color:var(--accent);
+  font-family:var(--display);
+  font-style:italic;
+}
+.hero-sub {
+  font-size:1.05rem; line-height:1.7;
+  color:rgba(255,255,255,0.55);
+  max-width:460px; margin-bottom:36px;
+}
+
+/* Big search in hero */
+.hero-search {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--r-lg);
+  padding:8px;
+  display:flex; gap:8px;
+  backdrop-filter:blur(10px);
+}
+.hero-search select, .hero-search input {
+  background:transparent; border:none; outline:none;
+  color:white; font-size:0.95rem;
+  padding:12px 16px;
+}
+.hero-search select { min-width:160px; border-right:1px solid rgba(255,255,255,0.08); cursor:pointer; }
+.hero-search select option { background:var(--dark); color:white; }
+.hero-search input { flex:1; }
+.hero-search input::placeholder { color:rgba(255,255,255,0.35); }
+.hero-search-btn {
+  background:var(--accent); color:white;
+  border-radius:12px; padding:12px 28px;
+  font-size:0.9rem; font-weight:700;
+  white-space:nowrap;
+  transition:0.2s;
+}
+.hero-search-btn:hover { background:#e84d2a; }
+
+.hero-stats {
+  display:flex; gap:32px; margin-top:28px;
+}
+.h-stat-num {
+  font-size:1.6rem; font-weight:900; color:white; line-height:1;
+  display:block;
+}
+.h-stat-label { font-size:0.78rem; color:rgba(255,255,255,0.4); margin-top:4px; display:block; }
+
+/* Right side - floating cards */
+.hero-visual {
+  position:relative; height:400px;
+  display:flex; align-items:center; justify-content:center;
+}
+.floating-cards {
+  position:relative; width:100%; height:100%;
+}
+.fcard {
+  position:absolute;
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--r-lg);
+  padding:20px;
+  animation:float linear infinite;
+}
+.fcard:nth-child(1) { top:5%; left:5%; width:200px; animation-duration:6s; animation-delay:0s; }
+.fcard:nth-child(2) { top:30%; right:2%; width:180px; animation-duration:7s; animation-delay:1s; }
+.fcard:nth-child(3) { bottom:10%; left:15%; width:190px; animation-duration:8s; animation-delay:0.5s; }
+.fcard:nth-child(4) { top:55%; left:45%; width:170px; animation-duration:6.5s; animation-delay:2s; }
+@keyframes float {
+  0%,100% { transform:translateY(0px); }
+  50% { transform:translateY(-12px); }
+}
+.fcard-icon { font-size:1.6rem; margin-bottom:10px; }
+.fcard-name { font-size:0.85rem; font-weight:700; color:white; }
+.fcard-meta { font-size:0.72rem; color:rgba(255,255,255,0.45); margin-top:3px; }
+.fcard-rating { display:flex; align-items:center; gap:4px; margin-top:10px; }
+.stars { color:var(--accent2); font-size:0.7rem; letter-spacing:1px; }
+.rating-num { font-size:0.72rem; color:rgba(255,255,255,0.5); }
+.fcard-badge {
+  display:inline-block; background:rgba(22,163,74,0.2);
+  color:#4ADE80; font-size:0.62rem; font-weight:700;
+  padding:2px 8px; border-radius:50px; margin-top:8px;
+  border:1px solid rgba(22,163,74,0.3);
+}
+
+/* ── CATEGORIES ── */
+.categories { padding:80px 24px; max-width:1280px; margin:0 auto; }
+.section-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; }
+.section-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:3px;
+  text-transform:uppercase; color:var(--accent);
+  margin-bottom:10px; display:block;
+}
+.section-title {
+  font-size:clamp(1.8rem, 3vw, 2.4rem);
+  font-weight:900; letter-spacing:-0.5px;
+  color:var(--dark); line-height:1.15;
+}
+.section-title em { font-family:var(--display); font-style:italic; color:var(--accent); }
+.see-all {
+  font-size:0.85rem; font-weight:600; color:var(--accent);
+  display:flex; align-items:center; gap:6px;
+  transition:gap 0.2s;
+}
+.see-all:hover { gap:10px; }
+
+.cat-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));
+  gap:16px;
+}
+.cat-card {
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:24px 20px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
+  position:relative; overflow:hidden;
+}
+.cat-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background:var(--cat-color, var(--accent));
+  opacity:0;
+  transition:opacity 0.25s;
+  border-radius:inherit;
+}
+.cat-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:transparent; }
+.cat-card:hover::before { opacity:1; }
+.cat-card:hover .cat-icon { transform:scale(1.1); }
+.cat-card:hover .cat-name, .cat-card:hover .cat-count { color:white; }
+.cat-card.active { background:var(--accent); border-color:transparent; }
+.cat-card.active .cat-name, .cat-card.active .cat-count { color:white; }
+.cat-icon {
+  font-size:2rem; margin-bottom:12px; display:block;
+  transition:transform 0.25s;
+  position:relative; z-index:1;
+}
+.cat-name {
+  font-size:0.9rem; font-weight:700; color:var(--text);
+  display:block; margin-bottom:4px;
+  position:relative; z-index:1;
+  transition:color 0.2s;
+}
+.cat-count {
+  font-size:0.75rem; color:var(--muted);
+  position:relative; z-index:1;
+  transition:color 0.2s;
+}
+
+/* ── HOW IT WORKS ── */
+.how {
+  background:var(--dark);
+  padding:80px 24px;
+  position:relative; overflow:hidden;
+}
+.how::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+.how-inner { max-width:1280px; margin:0 auto; position:relative; z-index:1; }
+.how-head { text-align:center; margin-bottom:60px; }
+.how-head .section-title { color:white; }
+.how-steps {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:40px;
+  position:relative;
+}
+.how-steps::before {
+  content:'';
+  position:absolute; top:40px; left:10%; right:10%;
+  height:1px; background:linear-gradient(90deg, transparent, rgba(255,92,53,0.3), rgba(255,92,53,0.3), transparent);
+}
+.how-step { text-align:center; }
+.step-num {
+  width:80px; height:80px; border-radius:50%;
+  background:rgba(255,92,53,0.12);
+  border:1px solid rgba(255,92,53,0.25);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 20px;
+  font-size:1.5rem;
+  position:relative; z-index:1;
+  transition:0.3s;
+}
+.how-step:hover .step-num { background:var(--accent); border-color:var(--accent); transform:scale(1.08); }
+.step-title { font-size:1rem; font-weight:700; color:white; margin-bottom:10px; }
+.step-desc { font-size:0.85rem; line-height:1.6; color:rgba(255,255,255,0.4); }
+
+/* ── WORKERS SECTION ── */
+.workers { padding:80px 24px; max-width:1280px; margin:0 auto; }
+
+/* Filters */
+.filters {
+  display:flex; gap:8px; flex-wrap:wrap;
+  margin-bottom:32px; align-items:center;
+}
+.filter-btn {
+  padding:8px 20px; border-radius:50px;
+  border:1.5px solid var(--border);
+  font-size:0.82rem; font-weight:600;
+  color:var(--muted); background:var(--surface);
+  transition:0.2s; cursor:pointer;
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color:var(--accent); color:var(--accent);
+  background:rgba(255,92,53,0.05);
+}
+.filter-btn.active { background:var(--accent); color:white; border-color:var(--accent); }
+.filter-select {
+  margin-left:auto;
+  padding:8px 16px; border-radius:50px;
+  border:1.5px solid var(--border);
+  font-size:0.82rem; font-weight:600;
+  color:var(--text); background:var(--surface);
+  cursor:pointer; outline:none;
+}
+
+/* Worker cards grid */
+.workers-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:20px;
+}
+.worker-card {
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+  cursor:pointer;
+}
+.worker-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:transparent; }
+.worker-header {
+  padding:20px 20px 0;
+  display:flex; align-items:flex-start; gap:14px;
+}
+.worker-avatar {
+  width:56px; height:56px; border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.4rem; flex-shrink:0;
+  position:relative;
+}
+.worker-avatar .status-dot {
+  position:absolute; bottom:2px; right:2px;
+  width:12px; height:12px; border-radius:50%;
+  background:#22c55e; border:2px solid white;
+}
+.worker-avatar .status-dot.busy { background:#f59e0b; }
+.worker-avatar .status-dot.offline { background:#9ca3af; }
+.worker-info { flex:1; min-width:0; }
+.worker-name { font-size:1rem; font-weight:700; color:var(--text); }
+.worker-job { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+.worker-verified {
+  font-size:0.62rem; font-weight:700; letter-spacing:0.5px;
+  color:#2563EB; background:rgba(37,99,235,0.08);
+  border:1px solid rgba(37,99,235,0.15);
+  padding:2px 8px; border-radius:50px;
+  display:inline-block; margin-top:5px;
+}
+.worker-body { padding:16px 20px; }
+.worker-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+.tag {
+  font-size:0.7rem; font-weight:600;
+  padding:4px 10px; border-radius:50px;
+  background:var(--bg); color:var(--muted);
+  border:1px solid var(--border);
+}
+.worker-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.meta-rating { display:flex; align-items:center; gap:6px; }
+.stars-filled { color:var(--accent2); font-size:0.8rem; }
+.meta-num { font-size:0.8rem; font-weight:700; color:var(--text); }
+.meta-reviews { font-size:0.75rem; color:var(--muted); }
+.meta-price { font-size:1rem; font-weight:800; color:var(--text); }
+.meta-price span { font-size:0.72rem; font-weight:400; color:var(--muted); }
+.worker-location {
+  display:flex; align-items:center; gap:6px;
+  font-size:0.78rem; color:var(--muted);
+}
+.worker-footer {
+  padding:14px 20px;
+  border-top:1px solid var(--border);
+  display:flex; gap:10px;
+}
+.btn-contact {
+  flex:1; padding:10px;
+  border-radius:12px;
+  background:var(--accent); color:white;
+  font-size:0.82rem; font-weight:700;
+  transition:0.2s; text-align:center;
+}
+.btn-contact:hover { background:#e84d2a; }
+.btn-save {
+  width:42px; height:42px; border-radius:12px;
+  border:1.5px solid var(--border);
+  background:transparent; color:var(--muted);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; transition:0.2s;
+}
+.btn-save:hover { border-color:#ef4444; color:#ef4444; }
+.btn-save.saved { background:#fff0f0; border-color:#ef4444; color:#ef4444; }
+
+/* ── TESTIMONIALS ── */
+.testimonials { background:#F0EDE6; padding:80px 24px; overflow:hidden; }
+body.dark .testimonials { background:#0A0A16; }
+.test-inner { max-width:1280px; margin:0 auto; }
+
+.test-summary {
+  display:flex; gap:32px; align-items:center;
+  background:var(--surface); border-radius:var(--r-lg);
+  padding:24px 32px; margin-bottom:40px;
+  box-shadow:var(--shadow); flex-wrap:wrap;
+}
+.test-sum-big { font-size:3.2rem; font-weight:900; color:var(--text); line-height:1; }
+.test-sum-stars { color:var(--accent2); font-size:1rem; letter-spacing:2px; display:block; margin-top:4px; }
+.test-sum-label { font-size:0.78rem; color:var(--muted); margin-top:4px; }
+.test-sum-divider { width:1px; height:52px; background:var(--border); flex-shrink:0; }
+.test-sum-stat { text-align:center; }
+.test-sum-stat-num { font-size:1.4rem; font-weight:900; color:var(--text); display:block; }
+.test-sum-stat-label { font-size:0.73rem; color:var(--muted); }
+.test-sum-bars { flex:1; min-width:160px; display:flex; flex-direction:column; gap:7px; }
+.rating-bar { display:flex; align-items:center; gap:8px; }
+.rating-bar-label { font-size:0.72rem; color:var(--muted); width:12px; text-align:right; flex-shrink:0; }
+.rating-bar-track { flex:1; height:6px; background:var(--border); border-radius:99px; overflow:hidden; }
+.rating-bar-fill { height:100%; border-radius:99px; background:var(--accent2); }
+.rating-bar-pct { font-size:0.68rem; color:var(--muted); width:28px; flex-shrink:0; }
+
+.test-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.test-card {
+  background:var(--surface);
+  border-radius:var(--r-lg);
+  padding:26px;
+  box-shadow:var(--shadow);
+  border:1.5px solid var(--border);
+  display:flex; flex-direction:column;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.test-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.test-card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
+.test-stars { color:var(--accent2); font-size:0.85rem; letter-spacing:1px; }
+.test-date { font-size:0.72rem; color:var(--muted); }
+.test-text { font-size:0.88rem; line-height:1.75; color:var(--text); margin-bottom:18px; font-style:italic; flex:1; }
+.test-author { display:flex; align-items:center; gap:12px; margin-top:auto; }
+.test-avatar { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.test-name { font-weight:700; font-size:0.88rem; color:var(--text); }
+.test-service { font-size:0.72rem; color:var(--muted); margin-top:2px; }
+.test-verified { font-size:0.65rem; color:#2563EB; font-weight:700; margin-top:3px; }
+
+.test-more-wrap { text-align:center; margin-top:32px; }
+.test-more-btn {
+  padding:12px 36px; border-radius:50px;
+  border:1.5px solid var(--border);
+  background:var(--surface);
+  font-size:0.88rem; font-weight:700;
+  color:var(--text); cursor:pointer;
+  transition:0.2s; font-family:var(--font);
+}
+.test-more-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+@media(max-width:900px){ .test-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .test-grid { grid-template-columns:1fr; } }
+
+/* ── BANNER CTA ── */
+.cta-banner {
+  background:linear-gradient(135deg, var(--accent) 0%, #FF8A65 50%, #FF5C35 100%);
+  padding:70px 24px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.cta-banner::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+.cta-inner { max-width:700px; margin:0 auto; position:relative; z-index:1; }
+.cta-title {
+  font-size:clamp(2rem, 4vw, 3rem);
+  font-weight:900; color:white;
+  letter-spacing:-0.5px; margin-bottom:14px; line-height:1.1;
+}
+.cta-title em { font-family:var(--display); font-style:italic; }
+.cta-desc { font-size:1.05rem; color:rgba(255,255,255,0.75); margin-bottom:36px; line-height:1.6; }
+.cta-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.cta-btn-w {
+  padding:14px 36px; border-radius:50px;
+  background:white; color:var(--accent);
+  font-size:0.9rem; font-weight:800;
+  transition:0.2s;
+}
+.cta-btn-w:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,0,0,0.2); }
+.cta-btn-o {
+  padding:14px 36px; border-radius:50px;
+  background:transparent; color:white;
+  border:2px solid rgba(255,255,255,0.5);
+  font-size:0.9rem; font-weight:700;
+  transition:0.2s;
+}
+.cta-btn-o:hover { background:rgba(255,255,255,0.1); border-color:white; }
+
+/* ── FOOTER ── */
+footer { background:var(--darker); padding:60px 24px 30px; }
+.footer-inner { max-width:1280px; margin:0 auto; }
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px;
+  padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.footer-brand .logo { margin-bottom:16px; color:white; }
+.footer-desc { font-size:0.85rem; line-height:1.7; color:rgba(255,255,255,0.35); max-width:280px; }
+.footer-socials { display:flex; gap:10px; margin-top:20px; }
+.social-btn {
+  width:38px; height:38px; border-radius:10px;
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.9rem; color:rgba(255,255,255,0.4);
+  transition:0.2s; cursor:pointer;
+}
+.social-btn:hover { border-color:var(--accent); color:var(--accent); }
+.footer-col h5 {
+  font-size:0.78rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:rgba(255,255,255,0.5);
+  margin-bottom:18px;
+}
+.footer-col ul { display:flex; flex-direction:column; gap:10px; }
+.footer-col a { font-size:0.85rem; color:rgba(255,255,255,0.35); transition:color 0.2s; }
+.footer-col a:hover { color:white; }
+.footer-bottom {
+  padding-top:24px;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:12px;
+}
+.footer-copy { font-size:0.78rem; color:rgba(255,255,255,0.2); }
+.footer-legal { display:flex; gap:20px; }
+.footer-legal a { font-size:0.78rem; color:rgba(255,255,255,0.2); transition:color 0.2s; }
+.footer-legal a:hover { color:rgba(255,255,255,0.5); }
+
+/* ── MODAL ── */
+#modal-overlay {
+  position:fixed; inset:0; z-index:2000;
+  background:rgba(13,13,26,0.7); backdrop-filter:blur(8px);
+  display:none; align-items:center; justify-content:center;
+  padding:20px;
+}
+#modal-overlay.open { display:flex; animation:fadeIn 0.2s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal {
+  background:var(--surface);
+  border-radius:var(--r-lg);
+  width:100%; max-width:500px;
+  max-height:90vh; overflow-y:auto;
+  animation:slideUp 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:none;opacity:1} }
+.modal-header {
+  padding:24px 28px 0;
+  display:flex; justify-content:space-between; align-items:flex-start;
+}
+.modal-title { font-size:1.3rem; font-weight:800; color:var(--text); }
+.modal-close {
+  width:36px; height:36px; border-radius:50%;
+  background:var(--bg); border:none;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; color:var(--muted); cursor:pointer;
+  transition:0.2s;
+}
+.modal-close:hover { background:var(--border); color:var(--text); }
+.modal-body { padding:20px 28px 28px; }
+.modal-worker-top {
+  display:flex; gap:16px; margin-bottom:24px;
+  padding:20px; background:var(--bg); border-radius:var(--r);
+}
+.modal-avatar {
+  width:80px; height:80px; border-radius:20px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.2rem; flex-shrink:0;
+}
+.modal-wname { font-size:1.2rem; font-weight:800; color:var(--text); margin-bottom:4px; }
+.modal-wjob { font-size:0.85rem; color:var(--muted); margin-bottom:8px; }
+.modal-stats { display:flex; gap:16px; }
+.mstat { text-align:center; }
+.mstat-num { font-size:1.1rem; font-weight:800; color:var(--text); display:block; }
+.mstat-label { font-size:0.68rem; color:var(--muted); }
+.modal-section { margin-bottom:20px; }
+.modal-section h4 { font-size:0.78rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+.modal-section p { font-size:0.9rem; line-height:1.6; color:var(--text); }
+.modal-tags { display:flex; flex-wrap:wrap; gap:8px; }
+.modal-tag {
+  padding:6px 14px; border-radius:50px;
+  background:var(--bg); font-size:0.8rem; font-weight:600;
+  color:var(--text); border:1px solid var(--border);
+}
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.contact-item {
+  padding:14px;
+  background:var(--bg); border-radius:var(--r);
+  border:1.5px solid var(--border);
+  text-align:center; cursor:pointer;
+  transition:0.2s;
+}
+.contact-item:hover { border-color:var(--accent); background:rgba(255,92,53,0.04); }
+.contact-item .ci-icon { font-size:1.3rem; margin-bottom:6px; display:block; }
+.contact-item .ci-label { font-size:0.72rem; font-weight:700; color:var(--muted); display:block; }
+.contact-item .ci-val { font-size:0.85rem; font-weight:700; color:var(--text); margin-top:2px; }
+
+/* ── TOAST ── */
+#toast {
+  position:fixed; bottom:30px; right:30px; z-index:3000;
+  background:var(--dark); color:white;
+  padding:14px 22px; border-radius:14px;
+  font-size:0.88rem; font-weight:600;
+  box-shadow:0 8px 30px rgba(0,0,0,0.3);
+  transform:translateY(20px); opacity:0;
+  transition:0.3s cubic-bezier(0.16,1,0.3,1);
+  display:flex; align-items:center; gap:10px;
+  pointer-events:none;
+}
+#toast.show { transform:none; opacity:1; }
+#toast .t-icon { font-size:1rem; }
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity:0; transform:translateY(30px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:none; }
+.reveal-l { opacity:0; transform:translateX(-30px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal-l.visible { opacity:1; transform:none; }
+.delay-1{transition-delay:0.1s} .delay-2{transition-delay:0.2s}
+.delay-3{transition-delay:0.3s} .delay-4{transition-delay:0.4s}
+.delay-5{transition-delay:0.5s} .delay-6{transition-delay:0.6s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner { grid-template-columns:1fr; }
+  .hero-visual { display:none; }
+  .how-steps { grid-template-columns:1fr 1fr; }
+  .test-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr 1fr; gap:40px; }
+  .header-search { display:none; }
+}
+@media(max-width:600px){
+  .how-steps { grid-template-columns:1fr; }
+  .how-steps::before { display:none; }
+  .footer-top { grid-template-columns:1fr; }
+  .header-right .btn-outline-sm { display:none; }
+  .hero-search { flex-direction:column; }
+  .hero-search select { border-right:none; border-bottom:1px solid rgba(255,255,255,0.08); }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🔧</div>
+      Ustalar<span>.uz</span>
+    </div>
+    <div class="header-search">
+      <input type="text" placeholder="Santexnik, elektrik, repetitor...">
+      <button class="search-btn">🔍</button>
+    </div>
+    <div class="header-right">
+      <div class="dark-toggle" id="darkToggle" onclick="toggleDark()" title="Tungi rejim">
+        <div class="dark-toggle-thumb" id="darkThumb">☀️</div>
+      </div>
+      <button class="btn-outline-sm" onclick="openAuth('login')">Kirish</button>
+      <button class="btn-primary" onclick="openAuth('register')">Ro'yxatdan o'tish</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shapes"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span></span>
+        O'zbekistonda №1 xizmatlar platformasi
+      </div>
+      <h1 class="hero-title">
+        Kerakli ustani<br>
+        <span class="highlight">1 daqiqada</span><br>
+        toping
+      </h1>
+      <p class="hero-sub">
+        Santexnikdan tortib dizaynergacha — minglab tekshirilgan mutaxassislar bir joyda. Arzon, tez, ishonchli.
+      </p>
+
+      <div class="hero-search">
+        <select id="heroCategory">
+          <option value="">Barcha toifalar</option>
+          <option value="santexnik">🚿 Santexnik</option>
+          <option value="elektrik">⚡ Elektrik</option>
+          <option value="usta">🔨 Usta / Ta'mirchi</option>
+          <option value="repetitor">📚 Repetitor</option>
+          <option value="haydovchi">🚗 Haydovchi</option>
+          <option value="dizayner">🎨 Dizayner</option>
+        </select>
+        <input type="text" id="heroQuery" placeholder="Nima kerak? Masalan: kran ta'mir...">
+        <button class="hero-search-btn" onclick="doSearch()">Qidirish →</button>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <span class="h-stat-num" data-count="4800">0</span>
+          <span class="h-stat-label">Mutaxassislar</span>
+        </div>
+        <div>
+          <span class="h-stat-num" data-count="28000">0</span>
+          <span class="h-stat-label">Bajarilgan ishlar</span>
+        </div>
+        <div>
+          <span class="h-stat-num" data-count="96">0</span>
+          <span class="h-stat-label">% Mamnunlik</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-cards">
+        <div class="fcard">
+          <div class="fcard-icon">🔧</div>
+          <div class="fcard-name">Jahongir U.</div>
+          <div class="fcard-meta">Santexnik · 8 yil tajriba</div>
+          <div class="fcard-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-num">4.9</span>
+          </div>
+          <div class="fcard-badge">✓ Bo'sh</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-icon">📚</div>
+          <div class="fcard-name">Nilufar X.</div>
+          <div class="fcard-meta">Matematika repetitori</div>
+          <div class="fcard-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-num">5.0</span>
+          </div>
+          <div class="fcard-badge">✓ Bo'sh</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-icon">⚡</div>
+          <div class="fcard-name">Sherzod M.</div>
+          <div class="fcard-meta">Elektrik · Sertifikatlangan</div>
+          <div class="fcard-rating">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-num">4.7</span>
+          </div>
+          <div class="fcard-badge" style="background:rgba(245,158,11,0.2);color:#F59E0B;border-color:rgba(245,158,11,0.3);">⏳ Band</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-icon">🎨</div>
+          <div class="fcard-name">Dildora A.</div>
+          <div class="fcard-meta">Grafik Dizayner · Freelance</div>
+          <div class="fcard-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-num">4.8</span>
+          </div>
+          <div class="fcard-badge">✓ Bo'sh</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-label">Toifalar</span>
+      <h2 class="section-title">Qanday xizmat <em>kerak?</em></h2>
+    </div>
+    <a href="#workers" class="see-all">Hammasini ko'rish →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card reveal delay-1" style="--cat-color:linear-gradient(135deg,#3B82F6,#1d4ed8)" onclick="filterWorkers('santexnik')">
+      <span class="cat-icon">🚿</span>
+      <span class="cat-name">Santexnik</span>
+      <span class="cat-count">312 ta usta</span>
+    </div>
+    <div class="cat-card reveal delay-2" style="--cat-color:linear-gradient(135deg,#F59E0B,#d97706)" onclick="filterWorkers('elektrik')">
+      <span class="cat-icon">⚡</span>
+      <span class="cat-name">Elektrik</span>
+      <span class="cat-count">248 ta usta</span>
+    </div>
+    <div class="cat-card reveal delay-3" style="--cat-color:linear-gradient(135deg,#EF4444,#dc2626)" onclick="filterWorkers('usta')">
+      <span class="cat-icon">🔨</span>
+      <span class="cat-name">Usta / Ta'mirchi</span>
+      <span class="cat-count">580 ta usta</span>
+    </div>
+    <div class="cat-card reveal delay-4" style="--cat-color:linear-gradient(135deg,#8B5CF6,#7c3aed)" onclick="filterWorkers('repetitor')">
+      <span class="cat-icon">📚</span>
+      <span class="cat-name">Repetitor</span>
+      <span class="cat-count">430 ta o'qituvchi</span>
+    </div>
+    <div class="cat-card reveal delay-5" style="--cat-color:linear-gradient(135deg,#10B981,#059669)" onclick="filterWorkers('haydovchi')">
+      <span class="cat-icon">🚗</span>
+      <span class="cat-name">Haydovchi</span>
+      <span class="cat-count">195 ta haydovchi</span>
+    </div>
+    <div class="cat-card reveal delay-6" style="--cat-color:linear-gradient(135deg,#EC4899,#db2777)" onclick="filterWorkers('dizayner')">
+      <span class="cat-icon">🎨</span>
+      <span class="cat-name">Dizayner</span>
+      <span class="cat-count">167 ta dizayner</span>
+    </div>
+    <div class="cat-card reveal delay-1" style="--cat-color:linear-gradient(135deg,#06B6D4,#0891b2)" onclick="filterWorkers('dasturchi')">
+      <span class="cat-icon">💻</span>
+      <span class="cat-name">Dasturchi</span>
+      <span class="cat-count">94 ta dasturchi</span>
+    </div>
+    <div class="cat-card reveal delay-2" style="--cat-color:linear-gradient(135deg,#84CC16,#65a30d)" onclick="filterWorkers('boshqa')">
+      <span class="cat-icon">✨</span>
+      <span class="cat-name">Boshqa</span>
+      <span class="cat-count">800+ ta mutaxassis</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-inner">
+    <div class="how-head reveal">
+      <span class="section-label">Qanday ishlaydi?</span>
+      <h2 class="section-title" style="color:white">4 ta oddiy <em>qadam</em></h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step reveal delay-1">
+        <div class="step-num">🔍</div>
+        <div class="step-title">Xizmat tanlang</div>
+        <div class="step-desc">Toifani tanlang va kerakli mutaxassisni qidiring</div>
+      </div>
+      <div class="how-step reveal delay-2">
+        <div class="step-num">👤</div>
+        <div class="step-title">Ustani tanlang</div>
+        <div class="step-desc">Reytinglar, sharhlar va narxlarni solishtiring</div>
+      </div>
+      <div class="how-step reveal delay-3">
+        <div class="step-num">📞</div>
+        <div class="step-title">Bog'laning</div>
+        <div class="step-desc">To'g'ridan-to'g'ri telefon yoki chat orqali</div>
+      </div>
+      <div class="how-step reveal delay-4">
+        <div class="step-num">⭐</div>
+        <div class="step-title">Baho bering</div>
+        <div class="step-desc">Ish bajarilgach sharh qoldiring va jamiyatga yordam bering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKERS -->
+<section class="workers" id="workers">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-label">Mutaxassislar</span>
+      <h2 class="section-title" id="workersTitle">Barcha <em>mutaxassislar</em></h2>
+    </div>
+  </div>
+
+  <div class="filters reveal">
+    <button class="filter-btn active" onclick="filterWorkers('all', this)">Hammasi</button>
+    <button class="filter-btn" onclick="filterWorkers('santexnik', this)">🚿 Santexnik</button>
+    <button class="filter-btn" onclick="filterWorkers('elektrik', this)">⚡ Elektrik</button>
+    <button class="filter-btn" onclick="filterWorkers('usta', this)">🔨 Usta</button>
+    <button class="filter-btn" onclick="filterWorkers('repetitor', this)">📚 Repetitor</button>
+    <button class="filter-btn" onclick="filterWorkers('haydovchi', this)">🚗 Haydovchi</button>
+    <button class="filter-btn" onclick="filterWorkers('dizayner', this)">🎨 Dizayner</button>
+    <select class="filter-select" onchange="sortWorkers(this.value)">
+      <option value="rating">Reyting bo'yicha</option>
+      <option value="price_asc">Arzondan qimmatga</option>
+      <option value="price_desc">Qimmatdan arzonga</option>
+      <option value="reviews">Sharhlar soni</option>
+    </select>
+  </div>
+
+  <div class="workers-grid" id="workersGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="test-inner">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-label">Mijozlar fikri</span>
+        <h2 class="section-title">Ular nima <em>deydi?</em></h2>
+      </div>
+    </div>
+
+    <div class="test-summary reveal">
+      <div>
+        <div class="test-sum-big">4.8</div>
+        <span class="test-sum-stars">★★★★★</span>
+        <div class="test-sum-label">O'rtacha reyting</div>
+      </div>
+      <div class="test-sum-divider"></div>
+      <div class="test-sum-stat">
+        <span class="test-sum-stat-num">2,840+</span>
+        <div class="test-sum-stat-label">Jami sharhlar</div>
+      </div>
+      <div class="test-sum-divider"></div>
+      <div class="test-sum-stat">
+        <span class="test-sum-stat-num">96%</span>
+        <div class="test-sum-stat-label">Tavsiya qiladi</div>
+      </div>
+      <div class="test-sum-bars">
+        <div class="rating-bar"><span class="rating-bar-label">5</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:72%"></div></div><span class="rating-bar-pct">72%</span></div>
+        <div class="rating-bar"><span class="rating-bar-label">4</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:18%;background:#FFB800"></div></div><span class="rating-bar-pct">18%</span></div>
+        <div class="rating-bar"><span class="rating-bar-label">3</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:7%;background:#FFB800"></div></div><span class="rating-bar-pct">7%</span></div>
+        <div class="rating-bar"><span class="rating-bar-label">2</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%;background:#f87171"></div></div><span class="rating-bar-pct">2%</span></div>
+        <div class="rating-bar"><span class="rating-bar-label">1</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%;background:#f87171"></div></div><span class="rating-bar-pct">1%</span></div>
+      </div>
+    </div>
+
+    <div class="test-grid" id="testGrid">
+
+      <div class="test-card reveal delay-1">
+        <div class="test-card-top"><div class="test-stars">★★★★★</div><span class="test-date">2 kun oldin</span></div>
+        <p class="test-text">"Kran sinib ketdi, 20 daqiqa ichida Jahongir aka keldi va tuzatib ketdi. Narxi ham juda qulay, ish sifati a'lo! Albatta yana murojaat qilaman."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#EFF6FF;">👩</div>
+          <div><div class="test-name">Muazzam Yusupova</div><div class="test-service">Santexnik xizmati</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal delay-2">
+        <div class="test-card-top"><div class="test-stars">★★★★★</div><span class="test-date">1 hafta oldin</span></div>
+        <p class="test-text">"O'g'lim matematikadan qiynalardi. Nilufar xonim bilan 2 oyda natija ko'rindi — IELTS 7.0 oldi. Rahmat! Hamma tanishlarimga maslahat beraman."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#F0FDF4;">👨</div>
+          <div><div class="test-name">Bahodir Toshmatov</div><div class="test-service">Matematika repetitori</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal delay-3">
+        <div class="test-card-top"><div class="test-stars">★★★★☆</div><span class="test-date">3 kun oldin</span></div>
+        <p class="test-text">"Logotip va korporativ uslub buyurtma qildim. Dildora 3 kunda ajoyib natija taqdim etdi. Kasbiy yondashuv, vaqtida topshirdi!"</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#FFF7ED;">👩‍💼</div>
+          <div><div class="test-name">Sarvinoz Nazarova</div><div class="test-service">Grafik dizayn xizmati</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal delay-1">
+        <div class="test-card-top"><div class="test-stars">★★★★★</div><span class="test-date">5 kun oldin</span></div>
+        <p class="test-text">"Sherzod aka uyimizdagi barcha elektr muammolarni bir kechada hal qildi. Panel o'rnatish, kabel yotqizish — hammasi professional. Narxi ham adolatli!"</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#FFFBEB;">👨‍👩‍👦</div>
+          <div><div class="test-name">Mansur Rahimov</div><div class="test-service">Elektrik xizmati</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal delay-2">
+        <div class="test-card-top"><div class="test-stars">★★★★★</div><span class="test-date">2 hafta oldin</span></div>
+        <p class="test-text">"Ofisimiz uchun interyerni Kamol aka loyihaladi. 3D vizualizatsiya bilan ko'rsatdi, biz xohlagan narsani aniq tushundi. Natija orzuimizdan ham chiroyli!"</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#EFF6FF;">👨‍💻</div>
+          <div><div class="test-name">Akmal Nazarov</div><div class="test-service">Interior dizayn xizmati</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal delay-3">
+        <div class="test-card-top"><div class="test-stars">★★★★★</div><span class="test-date">4 kun oldin</span></div>
+        <p class="test-text">"Ko'chib o'tishimizga Dilshod aka yordam berdi. Hamma narsani ehtiyotkorlik bilan tashidi, hech narsa sinmadi. Vaqtida keldi, narxi kelishilganday."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#F0FDF4;">👩</div>
+          <div><div class="test-name">Gulnora Xasanova</div><div class="test-service">Yuk tashish xizmati</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal delay-1" style="display:none" id="extra1">
+        <div class="test-card-top"><div class="test-stars">★★★★★</div><span class="test-date">1 oy oldin</span></div>
+        <p class="test-text">"Akbar usta uyimizni butunlay ta'mirladi — bo'yash, parket, suvoq. Hammasi bir oyda tugadi. Sifat yuqori, usta juda mas'uliyatli. Yana buyurtma beraman!"</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#FFF1F2;">🏠</div>
+          <div><div class="test-name">Javlon Mirzayev</div><div class="test-service">Ta'mirlash ishlari</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal delay-2" style="display:none" id="extra2">
+        <div class="test-card-top"><div class="test-stars">★★★★☆</div><span class="test-date">10 kun oldin</span></div>
+        <p class="test-text">"Sardor o'qituvchi bilan 3 oy ingliz tili o'rgandim. Speaking qobiliyatim sezilarli yaxshilandi, IELTS 6.5 oldim. Dars uslubi juda qulay va qiziqarli."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#F5F3FF;">👩‍🎓</div>
+          <div><div class="test-name">Lola Yusupova</div><div class="test-service">Ingliz tili repetitori</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal delay-3" style="display:none" id="extra3">
+        <div class="test-card-top"><div class="test-stars">★★★★★</div><span class="test-date">6 kun oldin</span></div>
+        <p class="test-text">"Mobil ilova dizaynini Sitora xonimga buyurtma qildim. Figma prototipi shunday chiroyli chiqdi! Ikkita iteratsiyada tayyor qildi, juda professional."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#EDE9FE;">👨‍💼</div>
+          <div><div class="test-name">Furqat Ergashev</div><div class="test-service">UI/UX dizayn xizmati</div><div class="test-verified">✓ Tasdiqlangan sharh</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="test-more-wrap">
+      <button class="test-more-btn" id="testMoreBtn" onclick="showMoreTests()">Ko'proq ko'rish (3 ta qoldi) ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <h2 class="cta-title">Siz ham <em>usta</em> bo'lsangiz?</h2>
+    <p class="cta-desc">Platformamizga qo'shiling va minglab mijozlarga yeting. Ro'yxatdan o'tish bepul!</p>
+    <div class="cta-btns">
+      <button class="cta-btn-w" onclick="showToast('Tez orada ro\'yxatdan o\'tish imkoni!')">Usta sifatida qo'shilish</button>
+      <button class="cta-btn-o" onclick="showToast('Batafsil ma\'lumot tez orada!')">Ko'proq bilish</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="color:white">
+          <div class="logo-icon">🔧</div>
+          Ustalar<span>.uz</span>
+        </div>
+        <p class="footer-desc">O'zbekistondagi eng ishonchli mutaxassislar platformasi. Barcha xizmatlar bir joyda.</p>
+        <div class="footer-socials">
+          <div class="social-btn" onclick="showToast('Telegram: @ustalar_uz')">✈️</div>
+          <div class="social-btn" onclick="showToast('Instagram: @ustalar.uz')">📷</div>
+          <div class="social-btn" onclick="showToast('YouTube: Ustalar.uz')">▶️</div>
+          <div class="social-btn" onclick="showToast('Facebook: Ustalar.uz')">👍</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Xizmatlar</h5>
+        <ul>
+          <li><a href="#" onclick="filterWorkers('santexnik')">Santexnik</a></li>
+          <li><a href="#" onclick="filterWorkers('elektrik')">Elektrik</a></li>
+          <li><a href="#" onclick="filterWorkers('usta')">Usta / Ta'mirchi</a></li>
+          <li><a href="#" onclick="filterWorkers('repetitor')">Repetitor</a></li>
+          <li><a href="#" onclick="filterWorkers('haydovchi')">Haydovchi</a></li>
+          <li><a href="#" onclick="filterWorkers('dizayner')">Dizayner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Kompaniya</h5>
+        <ul>
+          <li><a href="#" onclick="showToast('Biz haqimizda sahifasi tez orada!')">Biz haqimizda</a></li>
+          <li><a href="#" onclick="showToast('Blog tez orada!')">Blog</a></li>
+          <li><a href="#" onclick="showToast('Hamkorlar sahifasi tez orada!')">Hamkorlar</a></li>
+          <li><a href="#" onclick="showToast('Karyera sahifasi tez orada!')">Karyera</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Yordam</h5>
+        <ul>
+          <li><a href="#" onclick="showToast('FAQ tez orada!')">Ko'p so'raladigan savollar</a></li>
+          <li><a href="#" onclick="showToast('Aloqa: +998 71 123 45 67')">Aloqa</a></li>
+          <li><a href="#" onclick="showToast('Maxfiylik siyosati tez orada!')">Maxfiylik</a></li>
+          <li><a href="#" onclick="showToast('Foydalanish shartlari tez orada!')">Shartlar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Ustalar.uz — Barcha huquqlar himoyalangan</div>
+      <div class="footer-legal">
+        <a href="#">Maxfiylik siyosati</a>
+        <a href="#">Foydalanish shartlari</a>
+        <a href="#">Cookie</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Mutaxassis haqida</div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-overlay" onclick="authOverlayClick(event)">
+  <div class="auth-modal" id="authModal">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <div class="auth-logo">🔧</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Kirish</button>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Ro'yxatdan o'tish</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form active" id="form-login">
+      <div class="auth-heading">Xush kelibsiz! 👋</div>
+      <div class="auth-sub">Hisobingizga kirish uchun ma'lumotlarni kiriting</div>
+      <div class="auth-field">
+        <label class="auth-label">Telefon raqam</label>
+        <input class="auth-input" id="login-phone" type="tel" placeholder="+998 90 000 00 00" oninput="formatPhone(this)">
+        <div class="auth-err" id="login-phone-err">To'g'ri telefon raqam kiriting</div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Parol</label>
+        <input class="auth-input" id="login-pass" type="password" placeholder="Parolingizni kiriting">
+        <div class="auth-err" id="login-pass-err">Parol kamida 6 ta belgi bo'lishi kerak</div>
+      </div>
+      <button class="auth-submit" onclick="doLogin()">Kirish →</button>
+      <div class="auth-switch">
+        Hisobingiz yo'qmi? <a onclick="switchTab('register')">Ro'yxatdan o'ting</a>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-form" id="form-register">
+      <div class="auth-heading">Qo'shiling! 🚀</div>
+      <div class="auth-sub">Ro'yxatdan o'tish bepul va tez</div>
+
+      <div class="auth-field">
+        <label class="auth-label">Siz kim sifatida qo'shilasiz?</label>
+        <div class="role-btns">
+          <button class="role-btn selected" id="role-mijoz" onclick="selectRole('mijoz')">
+            <span class="role-btn-icon">🙋</span>
+            <div class="role-btn-label">Mijoz</div>
+            <div class="role-btn-desc">Xizmat kerak</div>
+          </button>
+          <button class="role-btn" id="role-usta" onclick="selectRole('usta')">
+            <span class="role-btn-icon">🔧</span>
+            <div class="role-btn-label">Usta</div>
+            <div class="role-btn-desc">Xizmat beraman</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-label">To'liq ism</label>
+        <input class="auth-input" id="reg-name" type="text" placeholder="Ism Familiya">
+        <div class="auth-err" id="reg-name-err">Ism kamida 3 ta harf bo'lishi kerak</div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Telefon raqam</label>
+        <input class="auth-input" id="reg-phone" type="tel" placeholder="+998 90 000 00 00" oninput="formatPhone(this)">
+        <div class="auth-err" id="reg-phone-err">To'g'ri telefon raqam kiriting</div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Parol</label>
+        <input class="auth-input" id="reg-pass" type="password" placeholder="Kamida 6 ta belgi">
+        <div class="auth-err" id="reg-pass-err">Parol kamida 6 ta belgi bo'lishi kerak</div>
+      </div>
+      <button class="auth-submit" onclick="doRegister()">Ro'yxatdan o'tish →</button>
+      <div class="auth-switch">
+        Hisobingiz bormi? <a onclick="switchTab('login')">Kiring</a>
+      </div>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="auth-success" id="auth-success">
+      <span class="auth-success-icon">🎉</span>
+      <h3 id="success-title">Muvaffaqiyatli!</h3>
+      <p id="success-msg">Xush kelibsiz, Ustalar.uz ga!</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><span class="t-icon">✓</span><span id="toast-msg"></span></div>
+
+<script>
+// ── DATA ──
+const WORKERS = [
+  // Santexnik
+  { id:1, name:"Jahongir Umarov",    job:"Santexnik", cat:"santexnik", emoji:"🔧", color:"#EFF6FF", rating:4.9, reviews:142, price:50000, exp:"8 yil", location:"Toshkent, Yunusobod", phone:"+998 90 123 45 67", status:"online", verified:true,
+    about:"Barcha turdagi santexnik ishlarini bajaraman: kran, quvur, suv o'tkazgich, kanalizatsiya.",
+    tags:["Kran ta'miri","Quvur almashtirish","Suv o'tkazgich","Kanalizatsiya","Isitkish"],
+    works: 142 },
+  { id:2, name:"Bobur Xasanov",      job:"Santexnik", cat:"santexnik", emoji:"🚿", color:"#F0FDF4", rating:4.7, reviews:98,  price:40000, exp:"5 yil", location:"Toshkent, Chilonzor", phone:"+998 91 234 56 78", status:"online", verified:true,
+    about:"Ayniqsa vannaxona va oshxona santexnikasida ixtisoslashganman.",
+    tags:["Dush o'rnatish","Oshxona santexnikasi","Suv filtr","Bosim muammolari"],
+    works: 98 },
+  { id:3, name:"Mirzo Qodirov",      job:"Santexnik", cat:"santexnik", emoji:"⚙️", color:"#FFF7ED", rating:4.6, reviews:67,  price:35000, exp:"4 yil", location:"Toshkent, Mirzo Ulugbek", phone:"+998 93 345 67 89", status:"busy", verified:false,
+    about:"Quvurlarni tekshirish, ta'mirlash va almashtirish bo'yicha tajribali mutaxassis.",
+    tags:["Quvur tekshiruvi","Gaz quvuri","Isitish tizimi"],
+    works: 67 },
+
+  // Elektrik
+  { id:4, name:"Sherzod Mirzayev",   job:"Elektrik", cat:"elektrik", emoji:"⚡", color:"#FFFBEB", rating:4.8, reviews:203, price:60000, exp:"10 yil", location:"Toshkent, Shayxontohur", phone:"+998 97 456 78 90", status:"online", verified:true,
+    about:"Elektr montaj, ta'mirlash, elektr panel o'rnatish bo'yicha yuqori malakali mutaxassis.",
+    tags:["Elektr montaj","Panel o'rnatish","Rozet va yoritish","Kabel yotqizish","Hisob o'lchagich"],
+    works: 203 },
+  { id:5, name:"Jasur Toshpulatov",  job:"Elektrik", cat:"elektrik", emoji:"🔌", color:"#FEF3C7", rating:4.5, reviews:87,  price:45000, exp:"6 yil", location:"Toshkent, Bektemir", phone:"+998 99 567 89 01", status:"online", verified:true,
+    about:"Uy va ofis elektr tizimlarini loyihalash va o'rnatish.",
+    tags:["Yoritish o'rnatish","Konditsioner ulanishi","Alarm tizimi","Smart uy"],
+    works: 87 },
+  { id:6, name:"Eldor Normatov",     job:"Elektrik", cat:"elektrik", emoji:"💡", color:"#FFFFF0", rating:4.4, reviews:54,  price:38000, exp:"3 yil", location:"Toshkent, Sergeli", phone:"+998 90 678 90 12", status:"offline", verified:false,
+    about:"Asosiy elektr ishlari va tezkor ta'mirlash xizmatlari.",
+    tags:["Elektr ta'mirlash","Rozet almashtirish","Sigorta bloki"],
+    works: 54 },
+
+  // Usta
+  { id:7, name:"Akbar Razzaqov",     job:"Qurilish ustasi", cat:"usta", emoji:"🔨", color:"#FFF1F2", rating:4.9, reviews:312, price:80000, exp:"15 yil", location:"Toshkent, Yakkasaroy", phone:"+998 91 789 01 23", status:"online", verified:true,
+    about:"Uy ta'miri, g'isht terish, suvoq, bo'yash, parket — barcha qurilish ishlarini bajaram.",
+    tags:["Suvoq","Bo'yash","Parket","G'isht terish","Pol yotqizish","Shiplar"],
+    works: 312 },
+  { id:8, name:"Zafar Hamidov",      job:"Mebel ustasi", cat:"usta", emoji:"🪚", color:"#F0FDF4", rating:4.7, reviews:156, price:65000, exp:"9 yil", location:"Toshkent, Uchtepa", phone:"+998 93 890 12 34", status:"online", verified:true,
+    about:"Mebel yasash, ta'mirlash, o'rnatish bo'yicha maxsus usta.",
+    tags:["Mebel yasash","Shkaf montaj","Eshik o'rnatish","Plintus"],
+    works: 156 },
+  { id:9, name:"Sarvarbek Nazarov",  job:"Kafel/Plitka ustasi", cat:"usta", emoji:"🧱", color:"#EFF6FF", rating:4.6, reviews:89,  price:55000, exp:"7 yil", location:"Toshkent, Olmazar", phone:"+998 99 901 23 45", status:"busy", verified:true,
+    about:"Vannaxona va oshxona uchun kafel, plitka va mozaika ishlari.",
+    tags:["Kafel terish","Plitka","Mozaika","Vannaxona bezatish"],
+    works: 89 },
+
+  // Repetitor
+  { id:10, name:"Nilufar Xolmatova", job:"Matematika repetitori", cat:"repetitor", emoji:"📐", color:"#F5F3FF", rating:5.0, reviews:178, price:70000, exp:"7 yil", location:"Toshkent, Yakkasaroy", phone:"+998 90 012 34 56", status:"online", verified:true,
+    about:"7-11 sinf matematikasi, DTM va IELTS matematika bo'limi bo'yicha tayyorlov.",
+    tags:["Algebra","Geometriya","DTM tayyorlov","IELTS Math","Olimpiada"],
+    works: 178 },
+  { id:11, name:"Sardor Yunusov",    job:"Ingliz tili o'qituvchisi", cat:"repetitor", emoji:"🇬🇧", color:"#F0FDF4", rating:4.9, reviews:231, price:80000, exp:"5 yil", location:"Toshkent, Mirzo Ulugbek", phone:"+998 91 123 45 67", status:"online", verified:true,
+    about:"IELTS, CEFR, kundalik muloqot uchun ingliz tili.",
+    tags:["IELTS","TOEFL","Speaking","Grammar","Vocabulary"],
+    works: 231 },
+  { id:12, name:"Zulfiya Mahmudova", job:"Fizika / Kimyo repetitori", cat:"repetitor", emoji:"🔬", color:"#FFF7ED", rating:4.8, reviews:92,  price:65000, exp:"6 yil", location:"Toshkent, Chilonzor", phone:"+998 97 234 56 78", status:"online", verified:true,
+    about:"8-11 sinf fizika va kimyo. DTM va xalqaro olimpiadalariga tayyorlov.",
+    tags:["Fizika","Kimyo","DTM tayyorlov","Olimpiada","Tajriba ishlari"],
+    works: 92 },
+
+  // Haydovchi
+  { id:13, name:"Otabek Ismoilov",   job:"Shaxsiy haydovchi", cat:"haydovchi", emoji:"🚗", color:"#F0FDF4", rating:4.9, reviews:445, price:120000, exp:"12 yil", location:"Toshkent (barcha tumanlari)", phone:"+998 93 345 67 89", status:"online", verified:true,
+    about:"Ishchan va tanlov haydovchi. Aeroportga kutib olish/kuzatish, shahar ichida transport.",
+    tags:["Aeroportga kutib olish","Shahar ichida","Sayohat","Konferens transport"],
+    works: 445 },
+  { id:14, name:"Dilshod Karimov",   job:"Yuk tashish haydovchisi", cat:"haydovchi", emoji:"🚚", color:"#FFFBEB", rating:4.6, reviews:187, price:150000, exp:"8 yil", location:"Toshkent, Andijon, Samarqand", phone:"+998 99 456 78 90", status:"online", verified:false,
+    about:"Shahararo va shahar ichida yuk tashish. O'zi yuklaydi.",
+    tags:["Shahararo yuk","Ko'chib o'tish","Qishloq xo'jaligi yuki","Qurilish materiallari"],
+    works: 187 },
+
+  // Dizayner
+  { id:15, name:"Dildora Abdullayeva", job:"Grafik dizayner", cat:"dizayner", emoji:"🎨", color:"#FDF4FF", rating:4.9, reviews:264, price:200000, exp:"6 yil", location:"Toshkent (online ham)", phone:"+998 91 567 89 01", status:"online", verified:true,
+    about:"Logotip, brending, ijtimoiy tarmoqlar uchun kontentlar, ambalaj dizayni.",
+    tags:["Logotip","Brending","Social Media","Afisha","Ambalaj"],
+    works: 264 },
+  { id:16, name:"Kamol Ergashev",    job:"Interior dizayner", cat:"dizayner", emoji:"🏠", color:"#EFF6FF", rating:4.8, reviews:98,  price:350000, exp:"9 yil", location:"Toshkent", phone:"+998 90 678 90 12", status:"busy", verified:true,
+    about:"Uy va ofis interyeri loyihalash. 3D vizualizatsiya va ishchi loyiha.",
+    tags:["Interer loyiha","3D vizualizatsiya","Mebel joylashtirish","Rang sxema"],
+    works: 98 },
+  { id:17, name:"Sitora Tursunova",  job:"UI/UX Dizayner", cat:"dizayner", emoji:"📱", color:"#F5F3FF", rating:4.7, reviews:143, price:280000, exp:"4 yil", location:"Toshkent (online)", phone:"+998 93 789 01 23", status:"online", verified:true,
+    about:"Mobil ilova va veb sayt UI/UX dizayni. Figma, Adobe XD.",
+    tags:["UI Design","UX Research","Figma","Prototip","Mobile App"],
+    works: 143 },
+];
+
+let currentFilter = 'all';
+let currentSort = 'rating';
+
+function renderWorkers(data) {
+  const grid = document.getElementById('workersGrid');
+  if (!data.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)"><div style="font-size:3rem;margin-bottom:16px">😕</div><div style="font-size:1.1rem;font-weight:700;margin-bottom:8px">Mutaxassis topilmadi</div><div>Boshqa toifani sinab ko\'ring</div></div>';
+    return;
+  }
+  grid.innerHTML = data.map(w => `
+    <div class="worker-card" onclick="openWorker(${w.id})">
+      <div class="worker-header">
+        <div class="worker-avatar" style="background:${w.color}">
+          ${w.emoji}
+          <div class="status-dot ${w.status === 'online' ? '' : w.status === 'busy' ? 'busy' : 'offline'}"></div>
+        </div>
+        <div class="worker-info">
+          <div class="worker-name">${w.name}</div>
+          <div class="worker-job">${w.job} · ${w.exp} tajriba</div>
+          ${w.verified ? '<span class="worker-verified">✓ Tekshirilgan</span>' : ''}
+        </div>
+      </div>
+      <div class="worker-body">
+        <div class="worker-tags">
+          ${w.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}
+          ${w.tags.length > 3 ? `<span class="tag">+${w.tags.length-3}</span>` : ''}
+        </div>
+        <div class="worker-meta">
+          <div class="meta-rating">
+            <span class="stars-filled">${renderStars(w.rating)}</span>
+            <span class="meta-num">${w.rating}</span>
+            <span class="meta-reviews">(${w.reviews} sharh)</span>
+          </div>
+          <div class="meta-price">${formatPrice(w.price)}<span> /soat</span></div>
+        </div>
+        <div class="worker-location">📍 ${w.location}</div>
+      </div>
+      <div class="worker-footer">
+        <div class="btn-contact">📞 Bog'lanish</div>
+        <button class="btn-save" id="save-${w.id}" onclick="toggleSave(event, ${w.id})">🤍</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderStars(r) {
+  let s = '';
+  for(let i=1;i<=5;i++) s += i<=Math.floor(r) ? '★' : (i - r < 1 && i - r > 0 ? '½' : '☆');
+  return s;
+}
+function formatPrice(p) {
+  return p.toLocaleString('uz-UZ') + " so'm";
+}
+
+function filterWorkers(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const catNames = {all:'Barcha', santexnik:'Santexnik', elektrik:'Elektrik', usta:'Usta', repetitor:'Repetitor', haydovchi:'Haydovchi', dizayner:'Dizayner', dasturchi:'Dasturchi', boshqa:'Boshqa'};
+  document.getElementById('workersTitle').innerHTML = cat === 'all'
+    ? 'Barcha <em>mutaxassislar</em>'
+    : `${catNames[cat] || cat} <em>mutaxassislari</em>`;
+  let filtered = cat === 'all' ? [...WORKERS] : WORKERS.filter(w => w.cat === cat);
+  filtered = sortList(filtered, currentSort);
+  renderWorkers(filtered);
+  document.getElementById('workers').scrollIntoView({behavior:'smooth'});
+}
+
+function sortWorkers(val) {
+  currentSort = val;
+  filterWorkers(currentFilter);
+}
+function sortList(arr, s) {
+  if(s === 'rating') return [...arr].sort((a,b) => b.rating - a.rating);
+  if(s === 'price_asc') return [...arr].sort((a,b) => a.price - b.price);
+  if(s === 'price_desc') return [...arr].sort((a,b) => b.price - a.price);
+  if(s === 'reviews') return [...arr].sort((a,b) => b.reviews - a.reviews);
+  return arr;
+}
+
+function doSearch() {
+  const cat = document.getElementById('heroCategory').value;
+  const q = document.getElementById('heroQuery').value.trim().toLowerCase();
+  let filtered = cat ? WORKERS.filter(w => w.cat === cat) : [...WORKERS];
+  if(q) filtered = filtered.filter(w =>
+    w.name.toLowerCase().includes(q) ||
+    w.job.toLowerCase().includes(q) ||
+    w.tags.some(t => t.toLowerCase().includes(q))
+  );
+  currentFilter = cat || 'all';
+  renderWorkers(sortList(filtered, currentSort));
+  document.getElementById('workers').scrollIntoView({behavior:'smooth'});
+}
+
+// Modal
+function openWorker(id) {
+  const w = WORKERS.find(x => x.id === id);
+  if(!w) return;
+  document.getElementById('modal-title').textContent = w.name;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-worker-top">
+      <div class="modal-avatar" style="background:${w.color};font-size:2.5rem;width:80px;height:80px;border-radius:20px;display:flex;align-items:center;justify-content:center;">${w.emoji}</div>
+      <div style="flex:1">
+        <div class="modal-wname">${w.name}</div>
+        <div class="modal-wjob">${w.job} · ${w.exp} tajriba</div>
+        ${w.verified ? '<div style="display:inline-block;background:rgba(37,99,235,0.08);color:#2563EB;border:1px solid rgba(37,99,235,0.15);padding:3px 10px;border-radius:50px;font-size:0.72rem;font-weight:700;margin-top:6px">✓ Tekshirilgan mutaxassis</div>' : ''}
+        <div class="modal-stats" style="margin-top:14px">
+          <div class="mstat"><span class="mstat-num">${w.rating}</span><span class="mstat-label">Reyting</span></div>
+          <div class="mstat"><span class="mstat-num">${w.reviews}</span><span class="mstat-label">Sharh</span></div>
+          <div class="mstat"><span class="mstat-num">${w.works}</span><span class="mstat-label">Ish</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-section">
+      <h4>Hududiy joylashuv</h4>
+      <p>📍 ${w.location}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Narx</h4>
+      <p style="font-size:1.2rem;font-weight:800;color:var(--accent)">${formatPrice(w.price)} <span style="font-size:0.8rem;font-weight:400;color:var(--muted)">/ soat</span></p>
+    </div>
+    <div class="modal-section">
+      <h4>Haqida</h4>
+      <p>${w.about}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Ko'nikmalar</h4>
+      <div class="modal-tags">${w.tags.map(t=>`<span class="modal-tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="modal-section">
+      <h4>Bog'lanish</h4>
+      <div class="contact-grid">
+        <div class="contact-item" onclick="showToast('Telefon: ${w.phone}')">
+          <span class="ci-icon">📞</span>
+          <span class="ci-label">Telefon</span>
+          <div class="ci-val">${w.phone}</div>
+        </div>
+        <div class="contact-item" onclick="showToast('Telegram orqali bog\\'lanish tez orada!')">
+          <span class="ci-icon">✈️</span>
+          <span class="ci-label">Telegram</span>
+          <div class="ci-val">Yuborish</div>
+        </div>
+        <div class="contact-item" onclick="showToast('SMS yuborildi!')">
+          <span class="ci-icon">💬</span>
+          <span class="ci-label">SMS</span>
+          <div class="ci-val">Xabar yuborish</div>
+        </div>
+        <div class="contact-item" onclick="showToast('Buyurtma qabul qilindi!')">
+          <span class="ci-icon">📋</span>
+          <span class="ci-label">Buyurtma</span>
+          <div class="ci-val">Vaqt belgilash</div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if(e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Save / Favorite
+const saved = new Set();
+function toggleSave(e, id) {
+  e.stopPropagation();
+  const btn = document.getElementById('save-' + id);
+  if(saved.has(id)) {
+    saved.delete(id);
+    btn.textContent = '🤍';
+    btn.classList.remove('saved');
+    showToast('Saqlanganlardan olib tashlandi');
+  } else {
+    saved.add(id);
+    btn.textContent = '❤️';
+    btn.classList.add('saved');
+    showToast('Saqlanganlaringizga qo\'shildi ❤️');
+  }
+}
+
+// Toast
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Counter animation
+function animateCount(el, target, suffix) {
+  let start = 0;
+  const dur = 2000;
+  const step = target / (dur / 16);
+  const t = setInterval(() => {
+    start += step;
+    if(start >= target) { start = target; clearInterval(t); }
+    el.textContent = Math.floor(start).toLocaleString() + (suffix || '');
+  }, 16);
+}
+
+// Scroll animations
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Counter
+      if(e.target.dataset.count) {
+        animateCount(e.target, parseInt(e.target.dataset.count), e.target.dataset.suffix || '');
+        obs.unobserve(e.target);
+      }
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-l, [data-count]').forEach(el => obs.observe(el));
+
+// Header scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', scrollY > 30);
+});
+
+// Init
+renderWorkers(sortList(WORKERS, 'rating'));
+
+// ── DARK MODE ──
+function toggleDark() {
+  const isDark = document.body.classList.toggle('dark');
+  document.getElementById('darkThumb').textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('dark', isDark ? '1' : '0');
+}
+// Restore preference
+if (localStorage.getItem('dark') === '1') {
+  document.body.classList.add('dark');
+  document.getElementById('darkThumb').textContent = '🌙';
+}
+
+// ── AUTH ──
+let selectedRole = 'mijoz';
+
+function openAuth(tab) {
+  document.getElementById('auth-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // reset success
+  document.getElementById('auth-success').classList.remove('show');
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  document.getElementById('form-' + (tab === 'register' ? 'register' : 'login')).classList.add('active');
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + (tab === 'register' ? 'register' : 'login')).classList.add('active');
+}
+function closeAuth() {
+  document.getElementById('auth-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  clearAuthErrors();
+}
+function authOverlayClick(e) {
+  if (e.target === document.getElementById('auth-overlay')) closeAuth();
+}
+function switchTab(tab) {
+  clearAuthErrors();
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  document.getElementById('form-' + tab).classList.add('active');
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('auth-success').classList.remove('show');
+}
+function selectRole(role) {
+  selectedRole = role;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('role-' + role).classList.add('selected');
+}
+function formatPhone(inp) {
+  let v = inp.value.replace(/\D/g,'');
+  if (v.startsWith('998')) v = '+' + v;
+  else if (!v.startsWith('+')) v = v.length > 0 ? '+998' + v : '';
+  inp.value = v;
+}
+function clearAuthErrors() {
+  document.querySelectorAll('.auth-err').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.auth-input').forEach(i => i.classList.remove('err'));
+}
+function showErr(inputId, errId) {
+  document.getElementById(inputId).classList.add('err');
+  document.getElementById(errId).classList.add('show');
+}
+function validatePhone(val) {
+  return /^\+998\d{9}$/.test(val.replace(/\s/g,''));
+}
+
+function doLogin() {
+  clearAuthErrors();
+  const phone = document.getElementById('login-phone').value;
+  const pass = document.getElementById('login-pass').value;
+  let ok = true;
+  if (!validatePhone(phone)) { showErr('login-phone','login-phone-err'); ok = false; }
+  if (pass.length < 6) { showErr('login-pass','login-pass-err'); ok = false; }
+  if (!ok) return;
+  // Simulate success
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  const s = document.getElementById('auth-success');
+  document.getElementById('success-title').textContent = 'Muvaffaqiyatli kirdingiz!';
+  document.getElementById('success-msg').textContent = 'Xush kelibsiz, Ustalar.uz ga!';
+  s.classList.add('show');
+  setTimeout(() => { closeAuth(); showToast('Tizimga muvaffaqiyatli kirdingiz ✓'); }, 1800);
+}
+
+function doRegister() {
+  clearAuthErrors();
+  const name = document.getElementById('reg-name').value.trim();
+  const phone = document.getElementById('reg-phone').value;
+  const pass = document.getElementById('reg-pass').value;
+  let ok = true;
+  if (name.length < 3) { showErr('reg-name','reg-name-err'); ok = false; }
+  if (!validatePhone(phone)) { showErr('reg-phone','reg-phone-err'); ok = false; }
+  if (pass.length < 6) { showErr('reg-pass','reg-pass-err'); ok = false; }
+  if (!ok) return;
+  // Simulate success
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  const s = document.getElementById('auth-success');
+  const firstName = name.split(' ')[0];
+  document.getElementById('success-title').textContent = `Xush kelibsiz, ${firstName}! 🎉`;
+  document.getElementById('success-msg').textContent = selectedRole === 'usta'
+    ? 'Usta sifatida ro\'yxatdan o\'tdingiz. Profilingiz tez orada faollashtiriladi!'
+    : 'Mijoz sifatida ro\'yxatdan o\'tdingiz. Endi mutaxassislarni topishingiz mumkin!';
+  s.classList.add('show');
+  setTimeout(() => { closeAuth(); showToast(`Ro'yxatdan o'tish muvaffaqiyatli, ${firstName}! ✓`); }, 2000);
+}
+
+// ── SHOW MORE TESTIMONIALS ──
+function showMoreTests() {
+  ['extra1','extra2','extra3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.display = 'flex'; el.style.flexDirection = 'column'; }
+  });
+  document.getElementById('testMoreBtn').style.display = 'none';
+}
+
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModalDirect();
+    closeAuth();
+  }
+});</script>
+</body>
+</html>
